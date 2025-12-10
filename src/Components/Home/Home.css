@@ -1,0 +1,226 @@
+
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🌟 Home Section */
+.home-section {
+  width: 100%;
+  /* min-height: 100vh; */
+  /* background-color: #0d0d0d; */
+  display: flex;
+  margin-top: 50px;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* 🖼️ Profile Image */
+.home-image img {
+  margin-top: -200px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid transparent;
+  background: linear-gradient(90deg, #ff00cc, #ff9900);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.2);
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards, floatImg 3s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.home-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.6);
+}
+
+/* 🧠 Heading */
+.home-content h1 {
+  font-size: 2rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #fff;
+  max-width: 700px;
+  opacity: 0;
+  animation: fadeInText 1s ease-in-out forwards;
+  animation-delay: 0.5s;
+}
+
+/* 🎨 Highlight Text */
+.highlight-name { color: #ff00cc; font-weight: 700; }
+.highlight-surname { color: #ff9900; font-weight: 700; }
+
+/* 📝 Paragraph */
+.home-content p {
+  font-size: 1rem;
+  color: #ccc;
+  max-width: 650px;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards;
+  animation-delay: 1s;
+}
+
+/* 🔗 Social Icons */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards;
+  animation-delay: 2s;
+}
+
+.social-icons img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.social-icons img:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(255, 0, 150, 0.6);
+}
+
+/* 📄 CV Button */
+.cv-btn {
+  background: linear-gradient(90deg, #ff00cc, #ff9900);
+  border: none;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards, pulse 2s infinite;
+  animation-delay: 3s;
+}
+
+.btn-container { margin-top: 40px; }
+
+.cv-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255, 0, 150, 0.7);
+}
+
+/* 🌐 RESPONSIVE DESIGN */
+
+/* 📱 Extra Small Mobile (320px–480px) */
+@media (max-width: 480px) {
+  .home-image img {
+    width: 140px;
+    height: 140px;
+    margin-top: -60px;
+  }
+  .home-content h1 {
+    font-size: 1.3rem;
+    padding: 0 15px;
+  }
+  .home-content p {
+    font-size: 0.85rem;
+    padding: 0 15px;
+  }
+  .social-icons {
+    gap: 12px;
+  }
+  .social-icons img {
+    width: 26px;
+    height: 26px;
+  }
+  .cv-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* 📱 Medium Mobile / Phablet (481px–768px) */
+@media (max-width: 768px) {
+  .home-image img {
+    width: 180px;
+    height: 180px;
+    margin-top: -100px;
+  }
+  .home-content h1 {
+    font-size: 1.6rem;
+  }
+  .home-content p {
+    font-size: 0.95rem;
+  }
+  .cv-btn {
+    padding: 10px 22px;
+    font-size: 14px;
+  }
+}
+
+/* 💻 Tablet (769px–1024px) */
+@media (max-width: 1024px) {
+  .home-image img {
+    width: 200px;
+    height: 200px;
+    margin-top: -120px;
+  }
+  .home-content h1 {
+    font-size: 1.8rem;
+  }
+  .home-content p {
+    font-size: 1rem;
+  }
+}
+
+/* 🖥️ Desktop (1025px and above) */
+@media (min-width: 1025px) {
+  .home-image img {
+    width: 250px;
+    height: 250px;
+    margin-top: -200px;
+  }
+  .home-content h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; letter-spacing: 2px; }
+  to { opacity: 1; letter-spacing: normal; }
+}
+
+@keyframes floatImg {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 0, 150, 0.6); }
+  70% { box-shadow: 0 0 0 15px rgba(255, 0, 150, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 0, 150, 0); }
+}
